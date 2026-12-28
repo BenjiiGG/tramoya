@@ -17,8 +17,7 @@ configuración que aparece. Lleva un código que identifica a ese asistente y no
 2. Pega el bloque. Si ya hay un `mcpServers`, añade dentro solo la parte `tramoya`.
 3. Cierra Claude Desktop del todo, también desde el icono de la bandeja, y ábrelo de nuevo.
 
-Ejemplos: [Windows](../examples/asistentes/claude_desktop_config.windows.json),
-[Linux](../examples/asistentes/claude_desktop_config.linux.json).
+[Ejemplo](../examples/asistentes/claude_desktop_config.windows.json).
 [Documentación oficial](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
 ### Claude Code

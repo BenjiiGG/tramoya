@@ -1,6 +1,6 @@
 [package]
 name = "tramoya"
-description = "Estudio de grabación y directo para Windows y Linux."
+description = "Estudio de grabación y directo para Windows."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

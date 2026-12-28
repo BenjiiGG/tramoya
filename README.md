@@ -2,7 +2,7 @@
 
 # Tramoya
 
-Estudio de grabación y directo para Windows y Linux que **tu asistente puede manejar, si quieres**. Captura pantalla,
+Estudio de grabación y directo para Windows que **tu asistente puede manejar, si quieres**. Captura pantalla,
 ventanas, cámara y sonido, organiza escenas, graba en MP4 y emite por RTMP o RTMPS, en uno o en varios destinos a la vez,
 también en horizontal y en vertical al mismo tiempo. Las alertas, el chat y cualquier otra página web se ponen encima como
 una fuente más.
@@ -15,23 +15,23 @@ una fuente más.
 
 ## Estado
 
-| | Windows 11 | Linux |
-|---|---|---|
-| Pantalla, ventana, imagen, texto y color | comprobado | escrito, sin comprobar |
-| Audio del sistema y medidores | comprobado | escrito, sin comprobar |
-| Grabación MP4 (H.264 y AAC) | comprobado | escrito, sin comprobar |
-| Emisión RTMP, en uno o varios destinos, y reconexión | comprobado con servidores locales | escrito, sin comprobar |
-| Horizontal y vertical a la vez | comprobado con servidores locales | escrito, sin comprobar |
-| Páginas web como fuente | comprobado, también con páginas de internet | escrito, sin comprobar |
-| Emisión RTMPS | conexión cifrada con Twitch y YouTube comprobada; **emitir con una cuenta, sin comprobar** | escrito, sin comprobar |
-| Cámara y micrófono | comprobado con una cámara y un cable de audio virtuales | escrito, sin comprobar |
-| Atajos globales | comprobado, sin pulsar las teclas de verdad | escrito, sin comprobar |
-| Escenas, mezclador, proyectos, atajos de la ventana | comprobado | pruebas automáticas, sin ejecutar allí |
-| Control por asistentes (MCP) | comprobado con Claude Code y Codex; **Claude Desktop, sin comprobar** | pruebas automáticas, sin ejecutar allí |
-| Instalador | comprobado | escrito, sin comprobar |
+| | Windows 11 |
+|---|---|
+| Pantalla, ventana, imagen, texto y color | comprobado |
+| Audio del sistema y medidores | comprobado |
+| Grabación MP4 (H.264 y AAC) | comprobado |
+| Emisión RTMP, en uno o varios destinos, y reconexión | comprobado con servidores locales |
+| Horizontal y vertical a la vez | comprobado con servidores locales |
+| Páginas web como fuente | comprobado, también con páginas de internet |
+| Emisión RTMPS | conexión cifrada con Twitch y YouTube comprobada; **emitir con una cuenta, sin comprobar** |
+| Cámara y micrófono | comprobado con una cámara y un cable de audio virtuales |
+| Atajos globales | comprobado, sin pulsar las teclas de verdad |
+| Escenas, mezclador, proyectos, atajos de la ventana | comprobado |
+| Control por asistentes (MCP) | comprobado con Claude Code y Codex; **Claude Desktop, sin comprobar** |
+| Instalador | comprobado |
 
-El detalle, con fechas y medidas, está en [docs/verificacion.md](docs/verificacion.md). Las diferencias entre sistemas, en
-[docs/plataformas.md](docs/plataformas.md).
+El detalle, con fechas y medidas, está en [docs/verificacion.md](docs/verificacion.md). Qué usa de Windows y qué límites
+tiene, en [docs/plataformas.md](docs/plataformas.md).
 
 ## Consumo
 
@@ -62,13 +62,9 @@ deja ver lo que hay detrás. Qué permisos tiene, cómo suena y sus límites est
 
 ## Instalar
 
-El instalador de Windows se descarga en [Releases](https://github.com/BenjiiGG/tramoya/releases). El paquete de Linux aún no
-está publicado: se genera con `cargo xtask package` ([Compilar](#compilar)).
-
-- **Windows 11 de 64 bits** (10 desde la compilación 1903, sin comprobar): abre `Tramoya-0.1.0-windows-x64.exe`. No pide administrador. Como no está firmado,
-  SmartScreen avisará la primera vez.
-- **Ubuntu 26.04, Debian 14 o equivalentes**: `sudo apt install ./tramoya_0.1.0_amd64.deb`. Usa el OBS Studio 32 o 33 de la
-  distribución; las anteriores traen una versión demasiado antigua.
+Descarga `Tramoya-0.1.0-windows-x64.exe` de [Releases](https://github.com/BenjiiGG/tramoya/releases) y ábrelo. Es para
+Windows 11 de 64 bits (10 desde la compilación 1903, sin comprobar) y no pide administrador. Como no está firmado,
+SmartScreen avisará la primera vez.
 
 ## Conectar un asistente
 
@@ -87,26 +83,17 @@ Verás el resultado antes de aplicarlo. Formato y ejemplos: [docs/escenas-json.m
 
 ## Compilar
 
-Hace falta [Rust](https://rustup.rs) 1.95 o posterior.
-
-**Windows**, con las herramientas de C++ de Visual Studio y [OBS Studio 33](https://obsproject.com) instalado (o su `.zip`,
-indicando la carpeta con `--obs`). Solo se leen sus archivos:
+Hacen falta [Rust](https://rustup.rs) 1.95 o posterior, las herramientas de C++ de Visual Studio y
+[OBS Studio 33](https://obsproject.com) instalado (o su `.zip`, indicando la carpeta con `--obs`). Solo se leen sus archivos:
 
 ```powershell
 cargo xtask stage
 stage\bin\64bit\tramoya.exe
 ```
 
-**Ubuntu 26.04**:
+Pruebas e instalador (necesita [NSIS 3](https://nsis.sourceforge.io)):
 
-```sh
-sudo apt install build-essential pkg-config libfontconfig1-dev libxkbcommon-dev obs-studio
-cargo run
-```
-
-Pruebas e instalador (en Windows necesita [NSIS 3](https://nsis.sourceforge.io)):
-
-```sh
+```powershell
 cargo test --workspace
 cargo xtask package
 ```

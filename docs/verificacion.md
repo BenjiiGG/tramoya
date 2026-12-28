@@ -51,35 +51,15 @@ el ejecutable real y también con el saludo de clientes antiguos.
 
 ## Sin probar
 
-- **Linux entero**: ni compilado ni ejecutado. Está escrito a partir del código de OBS y de su documentación.
 - Claude Desktop: probarlo exigía cambiar tu configuración.
 - Un directo de verdad en Twitch o YouTube, con cuenta y clave propias.
 - Un servicio de alertas con cuenta (StreamElements, Streamlabs…).
 - Cámara y micrófono físicos: enfoque, formatos propios de cada cámara y ruido.
 - Un equipo modesto de verdad: lo de los hilos es una simulación en un procesador rápido y con una RTX 3090.
 - Gráficas AMD e Intel, Windows 10, varias horas seguidas.
-- El flujo de GitHub Actions: está escrito, no se ha ejecutado.
+- Una pasada completa del flujo de GitHub Actions.
 
 ## Cómo comprobar lo que falta
-
-### Linux, automático
-
-Con Docker, desde la carpeta del repositorio. Descarga la imagen de Ubuntu 26.04, OBS Studio y Rust dentro del contenedor;
-compila, pasa las pruebas, crea el `.deb`, lo instala y graba una pantalla X11 virtual:
-
-```sh
-mkdir -p dist
-docker run --rm -v "$PWD":/src:ro -v "$PWD/dist":/out ubuntu:26.04 bash /src/packaging/linux/verify.sh
-```
-
-Es lo mismo que hace la CI. No cubre Wayland, GPU, cámara ni sonido real.
-
-### Linux, a mano
-
-1. Instala el `.deb` y abre Tramoya desde el menú. Ajustes › Acerca de debe decir «Linux (Wayland)» o «Linux (X11)».
-2. Añade una pantalla. En Wayland tiene que salir el diálogo del sistema; al volver a abrir Tramoya no debería repetirse.
-3. Habla y pon música: se mueven los dos medidores. Graba 10 segundos y reproduce el archivo.
-4. Guarda un destino, cierra y abre: la clave sigue ahí, y no está en `~/.local/share/tramoya`.
 
 ### Cámara y micrófono
 

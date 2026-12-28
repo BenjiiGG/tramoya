@@ -20,19 +20,19 @@ qué debe hacer un producto así.
 
 | | A. Motor propio con API nativas | B. libobs |
 |---|---|---|
-| Captura | WGC, DXGI, Media Foundation, WASAPI, PipeWire, X11, V4L2 | Hecha, y probada por millones de personas |
+| Captura | WGC, DXGI, Media Foundation, WASAPI | Hecha, y probada por millones de personas |
 | Composición y sincronía | Todo por escribir | Hecha |
-| Codificación | Media Foundation o NVENC, AMF, QSV y VAAPI por separado | NVENC, AMF, QSV, VAAPI y x264, con detección |
+| Codificación | Media Foundation o NVENC, AMF y QSV por separado | NVENC, AMF, QSV y x264, con detección |
 | Licencia | Libre elección | Obliga a GPL |
 | Coste | Un motor por sistema que mantener | Seguir los cambios de versión de libobs |
 
-**Se eligió B.** El objetivo es una aplicación fiable en dos sistemas; el motor propio habría consumido el proyecto entero.
+**Se eligió B.** El objetivo es una aplicación fiable; el motor propio habría consumido el proyecto entero.
 La GPL encaja con el encargo.
 
 - libobs se carga al arrancar (`libloading`), así que la aplicación compila sin sus cabeceras y puede decir con claridad
   que falta o que la versión no sirve. Se aceptan las versiones 32 y 33; cualquier otra se rechaza porque la forma de sus
   estructuras no está comprobada.
-- En Windows se incluyen los binarios oficiales de OBS 33.0.3 sin su interfaz. En Linux se usa el paquete de la distribución.
+- En Windows se incluyen los binarios oficiales de OBS 33.0.3 sin su interfaz.
 - No se carga `rtmp-services`: al arrancar descarga una lista de internet. Lo sustituye un servicio propio, que además
   evita que la clave de emisión pase por los ajustes de libobs.
 - `win-capture` también consulta obsproject.com en cada arranque, por una lista de avisos que aquí no se usa. No tiene un
@@ -40,16 +40,15 @@ La GPL encaja con el encargo.
   páginas web, Tramoya solo se conecta a los destinos en los que emites.
 - Se graba con el MP4 híbrido de OBS: si el equipo se apaga a mitad, lo grabado se puede reproducir.
 
-Para macOS habría que añadir una rama en `crates/engine/src/obs` (nombres de las fuentes de captura) y un paquete. Todo lo
+Para otro sistema habría que añadir una rama en `crates/engine/src/obs` (nombres de las fuentes de captura) y un paquete. Todo lo
 demás es común.
 
 ## Interfaz: egui
 
-Un solo binario en Rust, igual en Windows y en Linux (Wayland y X11), sin motor web. Publica un árbol de accesibilidad
-(UI Automation y AT-SPI) por AccessKit, comprobado en Windows.
+Un solo binario en Rust, sin motor web. Publica un árbol de accesibilidad (UI Automation) por AccessKit.
 
-Se descartaron Tauri (WebKitGTK en Linux complica pasar vídeo a la ventana), Qt (dos lenguajes y una segunda biblioteca
-grande) y GPUI (en Windows y Linux es más joven). A cambio, no parece una aplicación nativa del sistema.
+Se descartaron Tauri (lleva un motor web), Qt (dos lenguajes y una segunda biblioteca grande) y GPUI (en Windows es más
+joven). A cambio, no parece una aplicación nativa del sistema.
 
 ## Consumo: que la ventana no se redibuje
 
@@ -76,7 +75,7 @@ tarea por fotograma que duerme hasta medio milisegundo antes de la hora ([pacer.
 El codificador de sonido (AAC de FFmpeg) es ahora lo que más gasta al grabar. Hay ajustes más rápidos, que ahorrarían cerca
 de un punto, pero no se han puesto: no tenemos cómo demostrar que suenen igual.
 
-Sin DirectX 12, y en Linux, se sigue leyendo la imagen, pero al tamaño que se ve y solo si es distinta de la anterior.
+Sin DirectX 12 se sigue leyendo la imagen, pero al tamaño que se ve y solo si es distinta de la anterior.
 
 Al grabar con NVENC se desactivan `lookahead` y `multipass`. Con calidad constante no mejoraban nada: en tres vídeos de
 prueba, la calidad (PSNR) sale algo mejor y el archivo no crece. En directo se dejan como vienen. Se graba en H.264 y no en
@@ -95,8 +94,7 @@ HEVC porque, medido, no daba una ventaja clara y se reproduce en menos sitios.
   (permisos, claves, carpetas, resolver confirmaciones) y no tiene representación en el canal, así que un asistente no puede
   ni formularlo.
 - `tramoya-mcp` es un traductor sin privilegios. Los permisos se comprueban dentro de la aplicación, no en él.
-- El canal es una tubería con nombre en Windows y un socket Unix en Linux, solo para la misma cuenta del sistema. No hay
-  puertos.
+- El canal es una tubería con nombre, solo para la misma cuenta del sistema. No hay puertos.
 
 ## Límites de la protección
 
@@ -118,8 +116,8 @@ cuenta de usuario y quiera hacerte daño: ese programa ya puede leer tus archivo
 
 ## Páginas web: el navegador de OBS
 
-- Se usa `obs-browser` (Chromium por medio de CEF), que ya resuelve transparencia, sonido y dibujo con la gráfica. Un
-  WebView del sistema no da imagen con transparencia igual en Windows y en Linux. A cambio, el instalador pasa de 23 a
+- Se usa `obs-browser` (Chromium por medio de CEF), que ya resuelve transparencia, sonido y dibujo con la gráfica, en
+  vez de un WebView del sistema. A cambio, el instalador pasa de 23 a
   149 MB, aun quitando los idiomas y los símbolos que sobran.
 - Se carga con el motor, pero el navegador no arranca hasta la primera página permitida.
 - `obs-browser` sirve los archivos del equipo en `http://absolute/`. Se comprobó que cualquier sitio podía abrirlos con una

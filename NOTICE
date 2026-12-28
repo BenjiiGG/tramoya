@@ -12,7 +12,7 @@ Motor multimedia: libobs, de OBS Studio
 Copyright (C) Lain Bailey y colaboradores de OBS Studio.
 GPL-2.0-or-later. Texto en packaging/licenses/OBS-Studio-GPL-2.0.txt.
 
-El paquete de Windows incluye, sin modificar, binarios oficiales de OBS Studio
+El instalador incluye, sin modificar, binarios oficiales de OBS Studio
 33.0.3 y de las bibliotecas que trae (FFmpeg, x264, SRT, librist, curl, zlib,
 pthreads-win32, CEF y Qt 6, cada una con su licencia). Su código fuente:
 
@@ -30,8 +30,6 @@ CEF lleva su licencia en CEF-BSD.txt. Los avisos de Chromium 150 y de todo lo qu
 incluye están en Chromium-credits.html. De Qt 6.11.1 (Copyright (C) The Qt Company
 Ltd. y colaboradores) van Core, Gui y Widgets, que obs-browser necesita para
 cargar; se usan según la GPL-3.0, cuyo texto está en LICENSE.
-
-El paquete de Linux no incluye libobs: usa la de la distribución.
 
 Tramoya no es un producto de OBS Project ni está respaldado por él. «OBS» y
 «OBS Studio» se mencionan solo para identificar el motor.

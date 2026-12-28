@@ -1,32 +1,19 @@
-# Diferencias entre sistemas
+# Tramoya en Windows
 
 La aplicación detecta al arrancar qué puede hacer cada equipo y lo enseña en Ajustes › Acerca de. Lo que no está no aparece
 como si funcionara.
 
-| | Windows | Linux, X11 | Linux, Wayland |
-|---|---|---|---|
-| Pantalla | DXGI o Windows Graphics Capture | XSHM | Portal y PipeWire |
-| Ventana | Windows Graphics Capture | XComposite | El mismo diálogo que la pantalla |
-| ¿Quién elige qué se captura? | La aplicación o el asistente | La aplicación o el asistente | **Solo tú, en el diálogo del sistema** |
-| Cámara | DirectShow | V4L2 | V4L2 |
-| Micrófono y audio del sistema | WASAPI | PulseAudio o PipeWire | PulseAudio o PipeWire |
-| Codificación por GPU | NVENC, AMF, QSV | NVENC, VA-API | NVENC, VA-API |
-| Páginas web | Incluidas (Chromium 150) | Si el OBS instalado trae `obs-browser` | Si el OBS instalado trae `obs-browser` |
-| Atajos globales | Sí | Sí | No: solo con la ventana delante |
-| Claves de emisión | Administrador de credenciales | Secret Service (GNOME Keyring, KWallet) | Secret Service |
+| | Qué usa |
+|---|---|
+| Pantalla | DXGI o Windows Graphics Capture |
+| Ventana | Windows Graphics Capture |
+| Cámara | DirectShow |
+| Micrófono y audio del sistema | WASAPI |
+| Codificación por GPU | NVENC, AMF, QSV |
+| Páginas web | Chromium 150, incluido |
+| Claves de emisión | Administrador de credenciales |
 
-## Wayland
-
-Por diseño, ninguna aplicación puede ver la lista de pantallas o ventanas. Al añadir una pantalla se abre el diálogo del
-escritorio, y lo que elijas se recuerda si el portal lo permite. Un asistente puede añadir la fuente, pero **no puede elegir
-por ti** qué se comparte. Tampoco hay un modo estándar de registrar atajos globales que funcione en todos los escritorios.
-
-## X11
-
-Una ventana minimizada no se puede capturar. Cualquier programa puede ver toda la pantalla: es una limitación de X11, no de
-Tramoya.
-
-## Windows
+## Límites
 
 - Una ventana minimizada no envía imagen.
 - Los programas que protegen su contenido (vídeo con DRM, algunos gestores de contraseñas) salen en negro.
@@ -35,8 +22,8 @@ Tramoya.
 
 ## Varios destinos a la vez
 
-Funciona igual en todos los sistemas. El vídeo se comprime una sola vez, así que añadir destinos no carga más la gráfica ni
-el procesador, pero **sí la conexión**: con 6000 kbps, tres destinos necesitan unos 18,5 Mb/s de subida. Todos reciben la
+El vídeo se comprime una sola vez, así que añadir destinos no carga más la gráfica ni el procesador, pero **sí la
+conexión**: con 6000 kbps, tres destinos necesitan unos 18,5 Mb/s de subida. Todos reciben la
 misma calidad; si un servicio pone un límite más bajo, baja la tasa para todos.
 
 Antes de emitir en varios sitios, comprueba que las condiciones de cada servicio lo permiten.
@@ -83,8 +70,6 @@ Alertas, chat, marcadores o cualquier página `http://` o `https://`, dibujada c
   navegador ni siquiera arranca.
 - **Consumo.** En el equipo de pruebas, unos 230 MB de memoria con una página sencilla.
 
-En Linux depende de tu paquete de OBS Studio: si no trae el navegador, la opción aparece apagada y lo explica.
-
 ## Fuera de esta versión
 
-Grabar también el vertical, transiciones, filtros y macOS.
+Grabar también el vertical, transiciones, filtros y otros sistemas.
