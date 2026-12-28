@@ -1,0 +1,9 @@
+# ~/.codex/config.toml (Codex CLI, extensión y aplicación de escritorio).
+[mcp_servers.tramoya]
+command = 'C:\Users\TU_USUARIO\AppData\Local\Programs\Tramoya\bin\64bit\tramoya-mcp.exe'
+args = []
+# Una confirmación en Tramoya puede tardar hasta 45 segundos.
+tool_timeout_sec = 120
+
+[mcp_servers.tramoya.env]
+TRAMOYA_TOKEN = "PEGA_AQUI_EL_CODIGO_QUE_TE_DA_TRAMOYA"

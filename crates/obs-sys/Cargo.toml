@@ -1,0 +1,15 @@
+[package]
+name = "tramoya-obs-sys"
+description = "Enlaces a libobs cargados en tiempo de ejecución."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+libloading = "0.8"
+thiserror.workspace = true
+
+[lints]
+workspace = true

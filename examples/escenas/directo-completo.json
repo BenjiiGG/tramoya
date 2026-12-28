@@ -1,0 +1,38 @@
+{
+  "format": "tramoya-scenes",
+  "version": 1,
+  "scenes": [
+    {
+      "name": "Empezamos pronto",
+      "sources": [
+        { "type": "color", "name": "Fondo", "color": "#1B1B1F", "placement": "full", "fit": "stretch" },
+        { "type": "text", "name": "Aviso", "text": "Empezamos en unos minutos", "size": 96, "color": "#E9A94B", "placement": "center" }
+      ]
+    },
+    {
+      "name": "Charla",
+      "sources": [
+        { "type": "camera", "name": "Cámara", "placement": "full", "fit": "cover" },
+        { "type": "text", "name": "Rótulo", "text": "Nombre y tema", "size": 56, "placement": "lower_third" }
+      ]
+    },
+    {
+      "name": "Demostración",
+      "sources": [
+        { "type": "display", "name": "Pantalla", "placement": "full" },
+        {
+          "type": "camera",
+          "name": "Cámara",
+          "transform": {
+            "x": 1500,
+            "y": 760,
+            "width": 380,
+            "height": 280,
+            "fit": "cover",
+            "crop": { "left": 0, "top": 0, "right": 0, "bottom": 0 }
+          }
+        }
+      ]
+    }
+  ]
+}

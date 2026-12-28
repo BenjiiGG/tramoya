@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tramoya
+GenericName=Estudio de grabación y directo
+Comment=Graba y emite pantalla, cámara y sonido
+Exec=tramoya
+Icon=tramoya
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=grabar;emitir;directo;streaming;pantalla;
+StartupWMClass=tramoya

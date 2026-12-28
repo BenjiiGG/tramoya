@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  OBS_VERSION: 33.0.3
+  OBS_SHA256: 18a68c325adbda6f6082d5281021a8d1e35a6432842800618e8690b71925c107
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal -c clippy,rustfmt --no-self-update && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: Motor (binarios oficiales de OBS Studio)
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\obs.zip"
+          Invoke-WebRequest "https://github.com/obsproject/obs-studio/releases/download/$env:OBS_VERSION/OBS-Studio-$env:OBS_VERSION-Windows-x64.zip" -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $env:OBS_SHA256) { throw "El .zip de OBS no es el esperado." }
+          Expand-Archive $zip "$env:RUNNER_TEMP\obs"
+      - name: NSIS
+        shell: pwsh
+        run: if (-not (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - run: cargo xtask package --obs "$env:RUNNER_TEMP\obs"
+        shell: pwsh
+      - run: packaging\windows\verify.ps1 -Dir "$env:RUNNER_TEMP\instalada"
+        shell: pwsh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tramoya-windows
+          path: dist/*.exe
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      # En un contenedor, porque hace falta la libobs 32 de Ubuntu 26.04.
+      - run: |
+          mkdir -p dist
+          docker run --rm -v "$PWD":/src:ro -v "$PWD/dist":/out ubuntu:26.04 bash /src/packaging/linux/verify.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tramoya-linux
+          path: dist/*.deb
+          if-no-files-found: error

@@ -1,0 +1,51 @@
+[package]
+name = "tramoya"
+description = "Estudio de grabación y directo para Windows y Linux."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[lib]
+name = "tramoya_app"
+
+[[bin]]
+name = "tramoya"
+path = "src/main.rs"
+
+[dependencies]
+tramoya-model.workspace = true
+tramoya-engine.workspace = true
+tramoya-core.workspace = true
+anyhow.workspace = true
+crossbeam-channel.workspace = true
+eframe.workspace = true
+global-hotkey.workspace = true
+jiff.workspace = true
+log.workspace = true
+open.workspace = true
+parking_lot.workspace = true
+rfd.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+egui-wgpu = { workspace = true, features = ["windows-present-above-child-windows"] }
+raw-window-handle.workspace = true
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(windows)'.build-dependencies]
+embed-resource.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

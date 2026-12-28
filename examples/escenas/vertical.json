@@ -1,0 +1,15 @@
+{
+  "format": "tramoya-scenes",
+  "version": 1,
+  "scenes": [
+    {
+      "name": "Vertical",
+      "canvas": { "width": 1080, "height": 1920 },
+      "sources": [
+        { "type": "color", "name": "Fondo", "color": "#1B1B1F", "placement": "full", "fit": "stretch" },
+        { "type": "display", "name": "Pantalla", "placement": "top_half", "fit": "cover" },
+        { "type": "camera", "name": "Cámara", "placement": "bottom_half", "fit": "cover" }
+      ]
+    }
+  ]
+}

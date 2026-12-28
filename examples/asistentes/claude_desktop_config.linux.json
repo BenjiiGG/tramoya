@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tramoya": {
+      "command": "/usr/bin/tramoya-mcp",
+      "args": [],
+      "env": { "TRAMOYA_TOKEN": "PEGA_AQUI_EL_CODIGO_QUE_TE_DA_TRAMOYA" }
+    }
+  }
+}

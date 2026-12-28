@@ -1,0 +1,435 @@
+{
+  "$defs": {
+    "AudioKind": {
+      "enum": [
+        "microphone",
+        "system_audio"
+      ],
+      "type": "string"
+    },
+    "AudioSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "description": "Identificador o parte del nombre. Si se omite, el predeterminado del sistema.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "muted": {
+          "default": false,
+          "type": "boolean"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "$ref": "#/$defs/AudioKind"
+        },
+        "volume_db": {
+          "default": 0.0,
+          "format": "float",
+          "maximum": 12.0,
+          "minimum": -60.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "Canvas": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "description": "Alto en píxeles (par).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width": {
+          "description": "Ancho en píxeles (par).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "Color": {
+      "description": "Color #RRGGBB",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "type": "string"
+    },
+    "Crop": {
+      "additionalProperties": false,
+      "description": "Píxeles que se quitan de cada lado de la imagen original, antes de escalar.",
+      "properties": {
+        "bottom": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "right": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "top": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Fit": {
+      "oneOf": [
+        {
+          "const": "contain",
+          "description": "Entera dentro del rectángulo, con bandas si hace falta.",
+          "type": "string"
+        },
+        {
+          "const": "cover",
+          "description": "Llena el rectángulo y recorta lo que sobra.",
+          "type": "string"
+        },
+        {
+          "const": "stretch",
+          "description": "Deforma la imagen hasta llenar el rectángulo.",
+          "type": "string"
+        }
+      ]
+    },
+    "PageSize": {
+      "additionalProperties": false,
+      "description": "Ventana de una página web, en píxeles.",
+      "properties": {
+        "height": {
+          "format": "uint32",
+          "maximum": 4096,
+          "minimum": 16,
+          "type": "integer"
+        },
+        "width": {
+          "format": "uint32",
+          "maximum": 4096,
+          "minimum": 16,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "Placement": {
+      "description": "Colocaciones con nombre, para no obligar a nadie a calcular píxeles.",
+      "oneOf": [
+        {
+          "enum": [
+            "top_right",
+            "bottom_left",
+            "bottom_right",
+            "left_half",
+            "right_half",
+            "top_half",
+            "bottom_half"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "full",
+          "description": "Todo el lienzo.",
+          "type": "string"
+        },
+        {
+          "const": "top_left",
+          "description": "Recuadro pequeño en una esquina, con margen.",
+          "type": "string"
+        },
+        {
+          "const": "center",
+          "description": "Recuadro centrado al 60 %.",
+          "type": "string"
+        },
+        {
+          "const": "lower_third",
+          "description": "Banda inferior para rótulos.",
+          "type": "string"
+        }
+      ]
+    },
+    "SceneSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "canvas": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Canvas"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Tamaño del lienzo. Por defecto 1920×1080; para vertical, 1080×1920."
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "description": "De atrás hacia delante: la última tapa a las anteriores.",
+          "items": {
+            "$ref": "#/$defs/SourceSpec"
+          },
+          "maxItems": 64,
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "SourceSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Color"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Para text y color."
+        },
+        "device": {
+          "description": "Para display, window y camera: identificador o parte del nombre del\ndispositivo. Si se omite y solo hay uno, se usa ese; si hay varios, la\naplicación pregunta.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cómo se ajusta la imagen cuando se usa `placement`."
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageSize"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Solo para web: tamaño de la ventana en la que se dibuja. Si se omite, el\ndel hueco que ocupa en el lienzo."
+        },
+        "path": {
+          "description": "Solo para image: ruta absoluta de un archivo local.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Colocación con nombre. Incompatible con `transform`."
+        },
+        "size": {
+          "description": "Solo para text: tamaño de letra (8 a 512).",
+          "format": "uint32",
+          "maximum": 512,
+          "minimum": 8,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Solo para text.",
+          "maxLength": 2000,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Transform"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Rectángulo exacto en píxeles del lienzo. Incompatible con `placement`."
+        },
+        "type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "url": {
+          "description": "Solo para web: dirección completa, con https:// o http://. La persona tiene\nque permitir cada página antes de que se abra.",
+          "maxLength": 2048,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "display",
+        "window",
+        "camera",
+        "image",
+        "text",
+        "color",
+        "web"
+      ],
+      "type": "string"
+    },
+    "Transform": {
+      "additionalProperties": false,
+      "description": "Rectángulo de destino en píxeles del lienzo. La fuente se ajusta dentro según\n`fit`, así que el resultado no depende de la resolución del dispositivo.",
+      "properties": {
+        "crop": {
+          "$ref": "#/$defs/Crop",
+          "default": {
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0
+          }
+        },
+        "fit": {
+          "$ref": "#/$defs/Fit",
+          "default": "contain"
+        },
+        "height": {
+          "format": "float",
+          "type": "number"
+        },
+        "width": {
+          "format": "float",
+          "type": "number"
+        },
+        "x": {
+          "format": "float",
+          "type": "number"
+        },
+        "y": {
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Descripción de una o varias escenas de Tramoya.",
+  "properties": {
+    "audio": {
+      "description": "Entradas de audio del mezclador. Si se omite, no se cambia el audio.",
+      "items": {
+        "$ref": "#/$defs/AudioSpec"
+      },
+      "maxItems": 6,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "format": {
+      "const": "tramoya-scenes",
+      "description": "Siempre \"tramoya-scenes\".",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneSpec"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "const": 1,
+      "description": "Versión del formato: 1.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "scenes"
+  ],
+  "title": "Escenas de Tramoya",
+  "type": "object"
+}

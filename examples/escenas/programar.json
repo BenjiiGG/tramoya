@@ -1,0 +1,17 @@
+{
+  "format": "tramoya-scenes",
+  "version": 1,
+  "scenes": [
+    {
+      "name": "Programar",
+      "sources": [
+        { "type": "display", "name": "Pantalla", "placement": "full" },
+        { "type": "camera", "name": "Cámara", "placement": "bottom_right", "fit": "cover" }
+      ]
+    }
+  ],
+  "audio": [
+    { "type": "microphone", "name": "Micrófono" },
+    { "type": "system_audio", "name": "Audio del escritorio", "volume_db": -12 }
+  ]
+}

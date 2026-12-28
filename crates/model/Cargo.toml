@@ -1,0 +1,22 @@
+[package]
+name = "tramoya-model"
+description = "Modelo de escenas y proyectos de Tramoya. Sin dependencias multimedia ni de interfaz."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+getrandom.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

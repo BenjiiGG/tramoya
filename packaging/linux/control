@@ -1,0 +1,14 @@
+Package: tramoya
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Autores de Tramoya <tramoya@localhost>
+Section: video
+Priority: optional
+Depends: @LINKED@, obs-studio (>= 32), obs-studio (<< 34), libegl1, libgl1, libx11-6, libxcursor1, libxi6, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-egl1
+Recommends: gnome-keyring | kwalletmanager, xdg-desktop-portal, pipewire
+Description: Estudio de grabación y directo que tu asistente puede manejar
+ Captura pantalla, ventanas, cámara y sonido, organiza escenas, graba en MP4 y
+ emite por RTMP o RTMPS. Un servidor MCP local y opcional permite que un
+ asistente la maneje con los permisos que elijas.
+ .
+ Usa libobs, el motor de OBS Studio.
