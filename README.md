@@ -62,7 +62,8 @@ deja ver lo que hay detrás. Qué permisos tiene, cómo suena y sus límites est
 
 ## Instalar
 
-Aún no hay descargas publicadas: el instalador se genera con `cargo xtask package` ([Compilar](#compilar)).
+El instalador de Windows se descarga en [Releases](https://github.com/BenjiiGG/tramoya/releases). El paquete de Linux aún no
+está publicado: se genera con `cargo xtask package` ([Compilar](#compilar)).
 
 - **Windows 11 de 64 bits** (10 desde la compilación 1903, sin comprobar): abre `Tramoya-0.1.0-windows-x64.exe`. No pide administrador. Como no está firmado,
   SmartScreen avisará la primera vez.
